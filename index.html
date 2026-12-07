@@ -70,15 +70,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
 .nav a.on{color:var(--gold)}
 .acts .btn{height:44px;padding:0 22px;font-size:13px}
-.mb{display:none;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:22px;cursor:pointer}
+.mb{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:22px;cursor:pointer}
 @media(min-width:1101px){.hd .w{flex-wrap:nowrap}}
-@media(max-width:1100px){.mb{display:block}.nav,.acts{display:none;width:100%}.hd.open .nav{display:flex;flex-direction:column;padding:8px 0}.hd.open .acts{display:flex;padding-bottom:16px}}
+/* phone and tablet menu: drops down over the page so opening it never moves the page */
+.mm{display:contents}
+@keyframes mmIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.mb{display:block}.hd .w{position:relative}.mm{display:none;position:absolute;left:0;right:0;top:calc(100% + 1px);padding:6px max(4vw,16px) 18px;background:#070605;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.55);max-height:calc(100vh - 81px);max-height:calc(100dvh - 81px);overflow-y:auto}.hd.open .mm{display:block;animation:mmIn .25s var(--ease)}.mm .nav{flex-direction:column;align-items:flex-start;padding:0 0 12px}.mm .acts{display:flex}}
+@media(max-width:520px){.hd .w{column-gap:12px}.logo{flex:1 1 0;min-width:0;gap:10px}.logo img{height:36px}.logo span{min-width:0}.logo b{font-size:19px}.logo small{white-space:normal;font-size:9px;letter-spacing:.1em}.mb{flex:none}}
 </style>
 <header class="hd" id="hd"><div class="w">
 <a class="logo" href="#home"><img src="emblem.png" alt=""><span><b>IEFF</b><small>Indian E-Football Federation</small></span></a>
 <button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<nav class="nav" id="nav" aria-label="Main"><a href="about.html">About</a><a href="tournaments.html">Tournaments</a><a href="rankings.html">Rankings</a><a href="news.html">News</a><a href="#register">Registration</a><a href="#contact">Contact</a></nav>
-<div class="acts"><a class="btn p" href="#register">Register</a></div>
+<div class="mm" id="mm"><nav class="nav" id="nav" aria-label="Main"><a href="about.html">About</a><a href="tournaments.html">Tournaments</a><a href="rankings.html">Rankings</a><a href="news.html">News</a><a href="#contact">Contact</a></nav>
+<div class="acts"><a class="btn p" href="#register">Register</a></div></div>
 </div></header>
 
 <!-- HERO: COLLAGE GRID -->
@@ -141,7 +145,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="hero" id="home"><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <div>
 <span class="tag fade"><i></i>Indian E-Football Federation</span>
-<h1><span class="ln"><span>Every match.</span></span><span class="ln"><span>Every club.</span></span><span class="ln"><span class="gt">One federation.</span></span></h1>
+<h1><span class="ln"><span>One nation,</span></span><span class="ln"><span class="gt">One federation.</span></span></h1>
 <p class="l fade">India’s competitive eFootball organisation. Four official tournaments, clan-affiliated events, national rankings and verified player contracts.</p>
 <div class="cta fade"><a class="btn p" href="#register">Register now</a><a class="btn o" href="#tournaments">Tournaments</a></div>
 <div class="hstats fade"><div><b data-count="200">0</b><span>Ranked players</span></div><div><b data-count="100">0</b><span>Registered clubs</span></div><div><b data-count="9">0</b><span>Tournaments</span></div><div><b>₹<span data-count="9.6" data-dec="1">0</span>L</b><span>Prize pool</span></div></div>
@@ -233,7 +237,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .abp .chip b{display:block;font:900 24px/1 Inter,sans-serif;color:var(--gold)}.abp .chip span{font-size:12px;color:var(--mute)}
 @keyframes flt{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.ab{grid-template-columns:1fr}.abp{height:clamp(200px,30vh,300px)}.abk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.wd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .wd a{position:relative;overflow:hidden;padding:clamp(18px,2.6vh,26px);border-radius:26px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .35s}
 .wd a::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 0,rgba(212,175,55,.18),transparent 60%);opacity:0;transition:opacity .4s}
 .wd a:hover{border-color:rgba(212,175,55,.5)}.wd a:hover::after{opacity:1}
@@ -244,7 +248,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .wd p{color:var(--mute);font-size:clamp(13.5px,1.9vh,15px);margin-top:6px}
 .wd .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--gold);font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .wd .go .ico{width:14px;height:14px;transition:transform .3s}.wd a:hover .go .ico{transform:translateX(4px)}
-@media(max-width:900px){.wd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1024px){.wd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.wd{gap:10px}.wd a{padding:14px}.wd p{display:none}.wd h3{font-size:16px}}
 .og{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .oc{position:relative;height:clamp(340px,56vh,500px);border-radius:30px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);display:block;transition:transform .45s var(--ease),border-color .35s}
@@ -291,6 +295,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .cl2 .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(212,175,55,.12);color:var(--gold)}
 .cl2 .ic .ico{width:22px;height:22px}
 .cl2 small{display:block;color:var(--mute);font-size:12px}.cl2 b{font-size:15px;word-break:break-word}
+.cl2>.wide{grid-column:1/-1}
+@media(max-width:600px){.cl2>div.wide{flex-direction:row;align-items:center;gap:12px}}
+.nums{display:grid;gap:6px;margin-top:4px}
+.nums a{display:flex;align-items:baseline;gap:10px;width:max-content;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}
+.nums a:hover{color:var(--gold)}
+.nums em{font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
 .cf2{padding:clamp(18px,3vh,30px);display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cf2 .full{grid-column:1/-1}
 .cf2 input,.cf2 textarea,.cf2 select{width:100%;height:50px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:#0b0a07;color:var(--ink);font:16px Inter,sans-serif}
@@ -323,14 +333,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 
 <!-- WHAT WE DO -->
 <section class="sec alt" id="what-we-do"><div class="w">
-<div class="sh" data-r><span class="k">What we do</span><h2>Everything competitive eFootball needs</h2><p>Six things the federation does for players, clubs and clans across India.</p></div>
+<div class="sh" data-r><span class="k">What we do</span><h2>Everything competitive eFootball needs</h2><p>Four things the federation does for players, clubs and clans across India.</p></div>
 <div class="wd" data-st>
-<a href="tournaments.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><h3>Official tournaments</h3><p>Ultimate Showdown, Pro League, Co-op Tournament and Community Shield.</p><span class="go">Tournaments <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+<a href="tournaments.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><h3>Official tournaments</h3><p>Ultimate Showdown, Pro League, Co-op Championship and Community Shield.</p><span class="go">Tournaments <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
 <a href="tournaments.html#affiliated"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><h3>Clan affiliation</h3><p>We sanction clan-run tournaments so community events count nationally.</p><span class="go">Clan tournaments <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
 <a href="rankings.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><h3>National rankings</h3><p>Every club and player, ranked after every matchweek.</p><span class="go">Rankings <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-<a href="#register"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></span><h3>Registration and contracts</h3><p>Player IDs in 24 hours and contracts approved in 48 hours.</p><span class="go">Register <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-<a href="about.html#what-we-do"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><h3>Talent development</h3><p>Academy and Challenger divisions give new players a real path.</p><span class="go">Learn more <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-<a href="news.html"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span><h3>Community and media</h3><p>Live broadcasts, creator show-matches and community days.</p><span class="go">Latest news <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+<a href="#contact" id="wdwa" target="_blank" rel="noopener"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Register your clan</h3><p>Register your clan with IEFF through WhatsApp.</p><span class="go">Register on WhatsApp <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
 </div></div></section>
 
 <!-- OFFICIAL TOURNAMENTS -->
@@ -359,6 +367,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .prog{margin-top:22px}
 .prog div:first-child{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:10px}
 .prog b{color:var(--gold)}
+.info .rmk{display:block;margin-top:8px;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.rm{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px;position:relative}
+.rm::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--gold2),rgba(212,175,55,.12))}
+.rm a{display:flex;align-items:center;gap:14px;padding:3px 0;color:var(--ink);text-decoration:none;transition:color .2s}
+.rm a:hover{color:var(--gold)}
+.rm .n{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0b0a07;border:1px solid var(--gold2);color:var(--gold);font:800 12px Inter,sans-serif;transition:background .2s,color .2s}
+.rm a:hover .n{background:var(--g);color:#140f02}
+.rm b{font-size:16px}
+.rm .ico{margin-left:auto;width:18px;height:18px;color:var(--mute)}
+@media(max-width:600px){.rm{gap:4px}.rm a{gap:12px}.rm b{font-size:14px}.rm .n{width:32px;height:32px;font-size:11px}.rm::before{left:15px}}
 .sum{padding:34px}
 .sum h3{font-size:28px;font-weight:900;text-transform:uppercase}
 .sum p.d{color:var(--mute);margin-top:10px}
@@ -376,17 +394,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .ld span{font-size:13px;color:var(--mute)}
 </style>
 <section class="sec" id="season"><div class="w">
-<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Season info</span><h2>Season <span class="gt">2026</span></h2><p>Everything about the current national season, and how it has played out so far.</p></div>
+<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Season info</span><h2>Season <span class="gt">2027</span></h2><p>The IEFF’27 roadmap, every official tournament in order from January to December, plus how the 2026 season played out.</p></div>
 <div class="si">
-<div class="card info" data-r="l"><h3>Season info</h3><span class="live"><i></i>In progress</span>
-<div class="kv" data-st><div><small>Season</small><b>IEFF Pro League 2026</b></div><div><small>Dates</small><b>10 Jan – 22 Dec</b></div><div><small>Format</small><b>Double round robin</b></div><div><small>Divisions</small><b>Apex · Pro · Academy · Challenger</b></div><div><small>Matchweeks</small><b>52</b></div><div><small>Platform</small><b>eFootball (console + mobile)</b></div></div>
-<div class="prog"><div><span>Season progress</span><b>Matchweek 48 of 52 · 92%</b></div><div class="bar"><i data-w="92%"></i></div></div>
+<div class="card info" data-r="l"><h3>IEFF’27 Roadmap</h3><span class="rmk">Jan to Dec</span>
+<ol class="rm" data-st>
+<li><a href="tournaments.html#ultimate-showdown"><span class="n">01</span><b>IEFF Ultimate Showdown</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+<li><a href="tournaments.html#pro-league"><span class="n">02</span><b>IEFF Pro League</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+<li><a href="tournaments.html#co-op"><span class="n">03</span><b>IEFF Co-op Championship</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+<li><a href="tournaments.html#community-shield"><span class="n">04</span><b>IEFF Community Shield</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+<li><a href="tournaments.html#pro-league"><span class="n">05</span><b>IEFF Pro League</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+<li><a href="tournaments.html#co-op"><span class="n">06</span><b>IEFF Co-op Championship</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+<li><a href="tournaments.html#community-shield"><span class="n">07</span><b>IEFF Community Shield</b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+</ol>
 </div>
-<div class="card sum" data-r="rt"><h3>Season summary</h3><p class="d">Golden Falcons FC lead the national ranking by 4 points with four matchweeks left. The Ultimate Showdown Grand Final is on 22 December.</p>
+<div class="card sum" data-r="rt"><h3>2026 summary</h3><p class="d">Golden Falcons FC lead the national ranking by 4 points with four matchweeks left. The Ultimate Showdown Grand Final is on 22 December.</p>
 <div class="sg" data-st><div><b data-count="1240">0</b><span>Matches played</span></div><div><b data-count="3968">0</b><span>Goals scored</span></div><div><b data-count="3.2" data-dec="1">0</b><span>Goals per match</span></div><div><b data-count="412">0</b><span>Clean sheets</span></div><div><b data-count="6">0</b><span>Tournaments done</span></div><div><b data-count="3">0</b><span>Tournaments left</span></div></div>
 </div>
 </div>
-<p class="swipe">Swipe for the season summary ›</p>
+<p class="swipe">Swipe for the 2026 summary ›</p>
 <div class="lead" data-st>
 <div class="card ld"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><div><small>League leader</small><b>Golden Falcons FC</b><span>113 points · 35 wins</span></div></div>
 <div class="card ld"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 2v5M16 10l5-1.5M14.5 14.5l3 5M9.5 14.5l-3 5M8 10 3 8.5"/></svg></span><div><small>Top scorer</small><b>GoldStriker</b><span>61 goals · Golden Falcons FC</span></div></div>
@@ -395,7 +420,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 </div>
 </div></section>
 
-<!-- shared ranking table styles -->
+<!-- shared styles: filter tabs, search, podium -->
 <style>
 .tbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
@@ -405,33 +430,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .srch input{height:44px;width:min(100%,280px);padding:0 18px 0 42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Inter,sans-serif}
 .srch input::placeholder{color:#857e68}
 .srch::before{content:"";position:absolute;left:16px;top:50%;width:17px;height:17px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2d675' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center/contain no-repeat}
-.sortsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
-.tw{overflow-x:auto;border-radius:var(--r)}
-table{width:100%;border-collapse:collapse;min-width:820px;font-size:15px}
-thead th{position:sticky;top:0;background:#0b0a07;text-align:left;padding:0;border-bottom:1px solid var(--line)}
-th button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:16px 14px;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer}
-th button:hover,th[aria-sort] button{color:var(--gold)}
-th button::after{content:"↕";opacity:.4;font-size:12px}
-th[aria-sort=ascending] button::after{content:"↑";opacity:1}
-th[aria-sort=descending] button::after{content:"↓";opacity:1}
-th button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-th.nb{padding:16px 14px;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-td{padding:14px;border-bottom:1px solid rgba(212,175,55,.09);white-space:nowrap}
-tbody tr{transition:background .25s}
-tbody tr:hover{background:rgba(212,175,55,.06)}
-tbody tr.rw{opacity:0;animation:fd .5s var(--ease) forwards}
-td.rk{font:900 20px Inter,sans-serif;color:var(--gold);width:56px}
-tr.t1 td.rk::before{content:"";display:inline-block;width:15px;height:15px;margin-right:4px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2d675' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center/contain no-repeat}
-.nm{display:flex;align-items:center;gap:12px}
-.nm b{display:block;font-size:16px}.nm small{color:var(--mute);font-size:13px}
-td.pt{font:900 18px Inter,sans-serif;color:var(--gold)}
 .form{display:flex;gap:4px}
 .form i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:800 11px Inter,sans-serif;font-style:normal}
 .form .W{background:var(--g);color:#140f02}.form .D{background:rgba(212,175,55,.2);color:var(--gold)}.form .L{background:transparent;border:1px solid rgba(212,175,55,.35);color:var(--mute)}
 .vw{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--gold2);background:transparent;color:var(--gold);font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .vw:hover{background:var(--g);color:#140f02;border-color:transparent}
-.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#140f02;font:900 15px Inter,sans-serif;flex:none}
-.rt{display:inline-block;padding:4px 10px;border-radius:10px;background:rgba(212,175,55,.12);color:var(--gold);font-weight:800}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 /* podium */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end;max-width:1060px;margin:0 auto}
@@ -446,10 +449,10 @@ td.pt{font:900 18px Inter,sans-serif;color:var(--gold)}
 @keyframes shn{60%,100%{transform:translateX(120%)}}
 .ph svg{display:block;width:76%;height:auto;transition:transform .5s var(--ease)}
 .ph img.photo{width:100%;height:100%;object-fit:cover}
-.pd:hover .ph svg,.rk2:hover .ph svg{transform:scale(1.06)}
+.pd:hover .ph svg{transform:scale(1.06)}
 .pd .ph{height:240px}.pd.p1 .ph{height:300px}
 .shield.sh-xl{width:130px;height:150px;font-size:34px;clip-path:path("M65 0 130 22v56c0 40-28 62-65 72C28 140 0 118 0 78V22z");filter:drop-shadow(0 0 30px rgba(212,175,55,.4));transition:transform .5s var(--ease)}
-.pd:hover .shield,.rk2:hover .shield{transform:scale(1.08) rotate(-4deg)}
+.pd:hover .shield{transform:scale(1.08) rotate(-4deg)}
 .p1 .shield.sh-xl{transform:scale(1.15)}
 .medal{position:absolute;left:18px;top:18px;z-index:2;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:900 20px Inter,sans-serif;background:#15120d;color:var(--gold);border:2px solid var(--gold2)}
 .p1 .medal{background:var(--g);color:#140f02;border:0;box-shadow:0 8px 24px rgba(212,175,55,.5)}
@@ -463,51 +466,24 @@ td.pt{font:900 18px Inter,sans-serif;color:var(--gold)}
 .pd .ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .pd .ms div{padding:10px 6px;border-radius:14px;background:#0b0a07;border:1px solid var(--line)}
 .pd .ms b{display:block;font-size:17px}.pd .ms span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:1000px){.pd .ms span{font-size:10px;letter-spacing:.02em}}
 .pd .vw{margin-top:18px}
 @media(max-width:760px){.podium{grid-template-columns:1fr;max-width:420px}.pd.p1{order:0}.pd.p2{order:1}.pd.p3{order:2}}
-/* expanded view */
-.ext{margin-top:56px}
 section[id]{scroll-margin-top:70px}
-.exh{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 20px}
-.exh::after{content:"";flex:1;height:1px;background:var(--line)}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px;margin-bottom:56px}
-.rk2{position:relative;overflow:hidden;padding:0;border-radius:24px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);color:var(--ink);font:inherit;text-align:center;cursor:pointer;opacity:0;animation:fd .55s var(--ease) forwards;transition:transform .35s var(--ease),border-color .35s}
-.rk2:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.5)}
-.rk2 .ph{height:150px}
-.rk2 .shield.sh-xl{transform:scale(.72)}
-.rk2:hover .shield.sh-xl{transform:scale(.78) rotate(-4deg)}
-.rk2 .n{position:absolute;left:12px;top:12px;z-index:2;padding:4px 12px;border-radius:999px;background:rgba(7,6,5,.8);border:1px solid var(--line);font:800 14px Inter,sans-serif;color:var(--gold)}
-.rk2 .bd{display:block;padding:14px 14px 18px}
-.rk2 b{display:block;font-size:16px}.rk2 small{display:block;color:var(--mute);font-size:13px}
-.rk2 .pt{display:block;margin-top:6px;font:900 20px Inter,sans-serif;color:var(--gold)}
 </style>
 
 <!-- 2. CLUB RANKING > CLUB INFO -->
 <section class="sec alt" id="clubs"><div class="w">
-<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Club ranking</span><h2>National <span class="gt">club ranking</span></h2><p>The top three clubs this week. See all for the top 10 and the full ranking.</p></div>
+<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Club ranking</span><h2>National <span class="gt">club ranking</span></h2><p>The top three clubs this week. See the rankings page for the top 10 and the full ranking.</p></div>
 <div class="podium" id="cpod"></div>
-<div class="more"><button class="btn p" type="button" id="cmore" aria-expanded="false" aria-controls="cext">See all clubs</button><a class="btn o" href="rankings.html#clubs">Rankings page</a></div>
-<div class="ext" id="cext" hidden>
-<h3 class="exh">Ranks 4 to 10</h3><div class="rgrid" id="ctop"></div>
-<h3 class="exh">Full club ranking</h3>
-<div class="tbar"><div class="tabs" id="cdiv" role="group" aria-label="Filter clubs by division"></div><div class="srch"><input id="cq" type="search" placeholder="Search clubs" aria-label="Search clubs"></div></div>
-<div class="card tw"><table aria-label="Club ranking"><thead><tr id="chead"></tr></thead><tbody id="cbody"></tbody></table></div>
-<div class="more"><button class="btn o" type="button" id="cless">Show less</button></div>
-</div>
+<div class="more"><a class="btn p" href="rankings.html#clubs">See all clubs</a></div>
 </div></section>
 
 <!-- 3. PLAYER RANKING > PLAYER INFO -->
 <section class="sec" id="players"><div class="w">
-<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Player ranking</span><h2>Top <span class="gt">players</span></h2><p>The top three players by IEFF ranking points. See all for the top 10 and the full ranking.</p></div>
+<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Player ranking</span><h2>Top <span class="gt">players</span></h2><p>The top three players by IEFF ranking points. See the rankings page for the top 10 and the full ranking.</p></div>
 <div class="podium" id="ppod"></div>
-<div class="more"><button class="btn p" type="button" id="pmore" aria-expanded="false" aria-controls="pext">See all players</button><a class="btn o" href="rankings.html#players">Rankings page</a></div>
-<div class="ext" id="pext" hidden>
-<h3 class="exh">Ranks 4 to 10</h3><div class="rgrid" id="ptop"></div>
-<h3 class="exh">Full player ranking</h3>
-<div class="tbar"><div class="tabs" id="ppos" role="group" aria-label="Filter players by position"></div><div class="srch"><input id="pq" type="search" placeholder="Search players or clubs" aria-label="Search players"></div></div>
-<div class="card tw"><table aria-label="Player ranking"><thead><tr id="phead"></tr></thead><tbody id="pbody"></tbody></table></div>
-<div class="more"><button class="btn o" type="button" id="pless">Show less</button></div>
-</div>
+<div class="more"><a class="btn p" href="rankings.html#players">See all players</a></div>
 </div></section>
 
 <!-- 4. UPCOMING TOURNAMENTS -->
@@ -523,6 +499,8 @@ section[id]{scroll-margin-top:70px}
 .tc .st{position:absolute;z-index:2;right:14px;top:14px}
 .tc .st span{padding:6px 14px;border-radius:999px;background:var(--g);color:#140f02;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .tc .ty{position:absolute;z-index:2;left:14px;top:14px;padding:6px 14px;border-radius:999px;background:rgba(7,6,5,.75);border:1px solid var(--line);font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.tc .tcc{position:absolute;z-index:3;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.tc .tcc .ty,.tc .tcc .st{position:static}.tc .tcc .st{display:inline-flex}.tc .tcc .st span{display:inline-block}.tc .tcc .ty{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.tc .tcc .st span{white-space:nowrap}
 .tc .bd{padding:8px 24px 26px;display:flex;flex-direction:column;flex:1}
 .tc h3{font-size:24px;font-weight:800}
 .tc .pz{font:900 30px Inter,sans-serif;color:var(--gold);margin-top:4px}
@@ -561,15 +539,6 @@ section[id]{scroll-margin-top:70px}
 .steps li:hover{transform:translateX(6px);border-color:rgba(212,175,55,.45)}
 .steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(212,175,55,.14);color:var(--gold);font-weight:900}
 .steps b{display:block}.steps small{color:var(--mute);font-size:14px}
-.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-.req div{padding:14px 16px;border-radius:18px;border:1px solid var(--line);font-size:14px}
-.req small{display:block;color:var(--gold);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.ctypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.ctypes div{padding:16px;border-radius:20px;background:#0b0a07;border:1px solid var(--line);text-align:center;transition:transform .3s var(--ease),border-color .3s}
-.ctypes div:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.5)}
-.ctypes b{display:block;color:var(--gold)}
-.ctypes small{font-size:12px;color:var(--mute)}
-@media(max-width:480px){.ctypes,.req{grid-template-columns:1fr}}
 .rules{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .rules li{display:flex;gap:12px;font-size:15px}
 .rules li::before{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23140f02' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat,var(--g);flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#140f02;font-size:13px;font-weight:900}
@@ -586,19 +555,17 @@ section[id]{scroll-margin-top:70px}
 <div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Player contract and registration</span><h2>Register and <span class="gt">sign</span></h2><p>How to become an IEFF-registered player, and how federation contracts work.</p></div>
 <div class="rtabs" role="tablist" aria-label="Registration or contract"><button type="button" role="tab" aria-selected="true" data-t="0">Player registration</button><button type="button" role="tab" aria-selected="false" data-t="1">Player contract</button></div>
 <div class="rg a0" id="rgw">
-<div class="card rc" data-r="l"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></span><h3>Player registration</h3><p>Every player in a sanctioned IEFF match needs a federation player ID.</p>
-<ol class="steps" data-st><li><div><b>Create your profile</b><small>Gamertag, state and your eFootball account ID.</small></div></li><li><div><b>Verify your identity</b><small>Upload a government photo ID. Under-18s need guardian consent.</small></div></li><li><div><b>Get your player ID</b><small>Issued within 24 hours. You appear in the player ranking after your first match.</small></div></li></ol>
-<div class="req" data-st><div><small>Minimum age</small>16 years</div><div><small>Registration fee</small>Free for 2027 sign-ups</div><div><small>Residency</small>Living in India</div><div><small>Account</small>One eFootball ID per player</div></div>
-<div class="acts2"><a class="btn p" href="#register">Register as a player</a></div>
+<div class="card rc" data-r="l"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg></span><h3>Player registration</h3><p>Every player in a sanctioned IEFF match must be registered. Registration is done on WhatsApp.</p>
+<ol class="steps" data-st><li><div><b>Message us on WhatsApp</b><small>Tap Register on WhatsApp, or message any IEFF WhatsApp number.</small></div></li><li><div><b>Send your details</b><small>Gamertag, state, eFootball account ID and a photo ID.</small></div></li></ol>
+<div class="acts2"><a class="btn p" href="#contact" id="regwa" target="_blank" rel="noopener">Register on WhatsApp</a></div>
 </div>
 <div class="card rc" data-r="rt"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3>Player contract</h3><p>Clubs sign players with a standard federation contract, approved by IEFF.</p>
-<div class="ctypes" data-st><div><b>Professional</b><small>6 months to 3 years</small></div><div><b>Academy</b><small>Ages 16–19</small></div><div><b>Loan</b><small>Up to 1 season</small></div></div>
-<ul class="rules" data-st><li>Signed by the player and the club, then submitted to IEFF.</li><li>The federation reviews and approves contracts within 48 hours.</li><li>Transfers only in the January and July windows.</li><li>A player can be under contract with one club at a time.</li><li>Disputes go to the IEFF players’ committee.</li></ul>
-<div class="acts2"><a class="btn p" href="#register">Contract guidelines</a><a class="btn o" href="#teams">Find a club</a></div>
+<ul class="rules" data-st><li>Contracts run from 6 months to 3 years.</li><li>Signed by the player and the club, then submitted to IEFF.</li><li>The federation reviews and approves every contract.</li><li>Transfers only during official IEFF transfer windows.</li><li>A player can be under contract with one club at a time.</li><li>Disputes go to the IEFF players’ committee.</li></ul>
+<div class="acts2"><a class="btn p" href="#register">Contract guidelines</a></div>
 </div>
 </div>
 <div class="faq" data-st>
-<details><summary>Can I play tournaments without a club contract?</summary><p>Yes. Solo tournaments such as the Winter Invitational only need a player ID. Club tournaments need you to be on a registered club’s roster.</p></details>
+<details><summary>Can I play tournaments without a club contract?</summary><p>Yes. Solo tournaments such as the Winter Invitational only need you to be registered with IEFF. Club tournaments need you to be on a registered club’s roster.</p></details>
 <details><summary>How do I move to a different club?</summary><p>Your new club submits a transfer request during a transfer window. Your current club and the federation both approve it before the move is final.</p></details>
 <details><summary>Do ranking points stay with me if I change clubs?</summary><p>Player ranking points belong to the player and move with you. Club ranking points stay with the club.</p></details>
 </div>
@@ -616,7 +583,7 @@ section[id]{scroll-margin-top:70px}
 .cnt{text-align:center;color:var(--mute);margin-top:18px;font-size:14px}
 </style>
 <section class="sec alt" id="teams"><div class="w">
-<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Registered teams list</span><h2>Registered <span class="gt">teams</span></h2><p>Every club registered with the federation for the 2026 season. Search, filter by division, or open a team.</p></div>
+<div class="sh" data-r><img src="emblem.png" alt=""><span class="k">Registered teams list</span><h2>Registered <span class="gt">teams</span></h2><p>Every club registered with the federation. Search, filter by division, or open a team.</p></div>
 <div data-r><div class="tbar"><div class="tabs" id="tdiv" role="group" aria-label="Filter teams by division"></div><div class="srch"><input id="tq" type="search" placeholder="Search teams or states" aria-label="Search teams"></div></div></div>
 <div class="tg" id="tg"></div>
 <p class="cnt" id="tcnt"></p>
@@ -626,10 +593,10 @@ section[id]{scroll-margin-top:70px}
 
 <!-- CONTACT -->
 <section class="sec" id="contact"><div class="w">
-<div class="sh" data-r><span class="k">Contact</span><h2>Talk to the <span class="gt">federation</span></h2><p>Registration, contracts, tournaments, clan affiliation or partnerships. We reply to most messages within one working day.</p></div>
+<div class="sh" data-r><span class="k">Contact</span><h2>Talk to the <span class="gt">federation</span></h2><p>Contracts, tournaments, clan affiliation or partnerships. For player and club registration, message us on WhatsApp.</p></div>
 <div class="ctg"><div class="cl2" id="cl2" data-st></div>
-<form class="card cf2" id="cf2" novalidate data-r><input aria-label="Your name" placeholder="Your name" id="c1" autocomplete="name"><input aria-label="Email" type="email" placeholder="Email address" id="c2" autocomplete="email"><select class="full" aria-label="Topic" id="c3"><option>Player registration</option><option>Player contract</option><option>Club registration</option><option>Official tournaments</option><option>Clan tournament affiliation</option><option>Partnerships and media</option></select><textarea class="full" aria-label="Message" placeholder="Your message"></textarea><button class="btn p full" type="submit">Send message</button><p class="note" id="cn2" aria-live="polite"></p></form></div>
-<p class="cnt" style="text-align:left">Contact details are placeholders. Replace them with the federation’s real email, phone and social accounts.</p>
+<form class="card cf2" id="cf2" novalidate data-r><input aria-label="Your name" placeholder="Your name" id="c1" autocomplete="name"><input aria-label="Email" type="email" placeholder="Email address" id="c2" autocomplete="email"><select class="full" aria-label="Topic" id="c3"><option>Player contract</option><option>Official tournaments</option><option>Clan tournament affiliation</option><option>Partnerships and media</option></select><textarea class="full" aria-label="Message" placeholder="Your message"></textarea><button class="btn p full" type="submit">Send message</button><p class="note" id="cn2" aria-live="polite"></p></form></div>
+
 </div></section>
 
 <!-- FOOTER -->
@@ -650,7 +617,7 @@ footer ul a:hover{color:var(--gold)}
 <footer><div class="w">
 <div class="fg">
 <div><a class="logo" href="#home"><img src="emblem.png" alt=""><span><b>IEFF</b><small>Indian E-Football Federation</small></span></a><p>India’s competitive eFootball organisation: official tournaments, clan-affiliated events, national rankings and verified player contracts.</p></div>
-<div><h4>Compete</h4><ul><li><a href="tournaments.html#ultimate-showdown">Ultimate Showdown</a></li><li><a href="tournaments.html#pro-league">Pro League</a></li><li><a href="tournaments.html#co-op">Co-op Tournament</a></li><li><a href="tournaments.html#community-shield">Community Shield</a></li><li><a href="tournaments.html#affiliated">Clan tournaments</a></li></ul></div>
+<div><h4>Compete</h4><ul><li><a href="tournaments.html#ultimate-showdown">Ultimate Showdown</a></li><li><a href="tournaments.html#pro-league">Pro League</a></li><li><a href="tournaments.html#co-op">Co-op Championship</a></li><li><a href="tournaments.html#community-shield">Community Shield</a></li><li><a href="tournaments.html#affiliated">Clan tournaments</a></li></ul></div>
 <div><h4>Rankings</h4><ul><li><a href="rankings.html#clubs">Club ranking</a></li><li><a href="rankings.html#players">Player ranking</a></li><li><a href="rankings.html#teams">Registered teams</a></li><li><a href="news.html">News</a></li></ul></div>
 <div><h4>Federation</h4><ul><li><a href="about.html">About IEFF</a></li><li><a href="about.html#what-we-do">What we do</a></li><li><a href="#register">Registration</a></li><li><a href="#contact">Contact</a></li></ul></div>
 </div>
@@ -701,7 +668,10 @@ document.querySelectorAll('.tl .ph img').forEach(im=>{const h=()=>im.style.visib
 /* header, menu, back to top, active link */
 const hd=$('hd'),mb=$('mb');
 mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-document.querySelectorAll('.nav a,.acts a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+const closeMenu=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+document.addEventListener('click',e=>{if(hd.classList.contains('open')&&!hd.contains(e.target))closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){closeMenu();mb.focus()}});
+document.querySelectorAll('.nav a,.acts a').forEach(a=>a.addEventListener('click',closeMenu));
 addEventListener('scroll',()=>{hd.classList.toggle('sc',scrollY>20);$('totop').classList.toggle('on',scrollY>700)},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 const links=[...document.querySelectorAll('#nav a')];
@@ -731,33 +701,7 @@ const byCode=Object.fromEntries(C.map(c=>[c.code,c]));
 
 const P=IEFF.players;
 
-/* generic sortable table */
-function table(o){
-  const st={key:o.def[0],dir:o.def[1],f:'All',q:'',all:false};
-  const head=$(o.head),body=$(o.body);
-  head.innerHTML=o.cols.map(c=>c.k?`<th scope="col" data-k="${c.k}"${c.k===st.key?` aria-sort="${st.dir>0?'ascending':'descending'}"`:''}><button type="button">${c.t}</button></th>`:`<th scope="col" class="nb">${c.t}</th>`).join('');
-  head.addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(!th)return;const k=th.dataset.k;st.dir=st.key===k?-st.dir:(o.strs.includes(k)?1:-1);st.key=k;head.querySelectorAll('th').forEach(t=>t.removeAttribute('aria-sort'));th.setAttribute('aria-sort',st.dir>0?'ascending':'descending');draw()});
-  const tabs=$(o.tabs);
-  tabs.innerHTML=o.filters.map((f,i)=>`<button type="button" aria-pressed="${i===0}" data-f="${f}">${f}</button>`).join('');
-  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.f=b.dataset.f;draw()});
-  $(o.q).addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();draw()});
-  function draw(){
-    let rows=o.data.filter(r=>(st.f==='All'||r[o.fk]===st.f)&&(!st.q||o.qs(r).toLowerCase().includes(st.q)));
-    rows.sort((a,b)=>{const x=a[st.key],y=b[st.key];return (typeof x==='string'?x.localeCompare(y):x-y)*st.dir});
-        body.innerHTML=rows.length?rows.map((r,i)=>`<tr class="rw${r.rank===1?' t1':''}" style="animation-delay:${i*45}ms">${o.row(r)}</tr>`).join(''):`<tr><td class="empty" colspan="${o.cols.length}">No results.</td></tr>`;
-  }
-  body.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)o.open(b.dataset.open,b)});
-  draw();
-}
 const formHTML=f=>`<span class="form" aria-label="Form ${f}">${[...f].map(x=>`<i class="${x}">${x}</i>`).join('')}</span>`;
-table({head:'chead',body:'cbody',tabs:'cdiv',q:'cq',more:'cmore',moreText:'See all clubs',data:C,def:['pts',-1],strs:['name','div'],fk:'div',filters:['All','Apex','Pro','Academy','Challenger'],qs:r=>r.name+' '+r.state,
-  cols:[{k:'rank',t:'#'},{k:'name',t:'Club'},{k:'div',t:'Division'},{k:'p',t:'P'},{k:'w',t:'W'},{k:'d',t:'D'},{k:'l',t:'L'},{k:'gd',t:'GD'},{k:'pts',t:'Pts'},{t:'Form'},{t:''}],
-  row:c=>`<td class="rk">${c.rank}</td><td><span class="nm"><span class="shield sh-s">${c.code}</span><span><b>${c.name}</b><small>${c.state}</small></span></span></td><td><span class="chipk">${c.div}</span></td><td>${c.p}</td><td>${c.w}</td><td>${c.d}</td><td>${c.l}</td><td>${c.gd>0?'+':''}${c.gd}</td><td class="pt">${c.pts}</td><td>${formHTML(c.form)}</td><td><button class="vw" type="button" data-open="${c.code}">Club info</button></td>`,
-  open:(k,b)=>openClub(k,b)});
-table({head:'phead',body:'pbody',tabs:'ppos',q:'pq',more:'pmore',moreText:'See all players',data:P,def:['pts',-1],strs:['tag','cname','pos'],fk:'pos',filters:['All','Forward','Midfielder','Defender','Goalkeeper'],qs:r=>r.tag+' '+r.cname,
-  cols:[{k:'rank',t:'#'},{k:'tag',t:'Player'},{k:'pos',t:'Position'},{k:'m',t:'Matches'},{k:'g',t:'Goals'},{k:'a',t:'Assists'},{k:'rt',t:'Rating'},{k:'pts',t:'Points'},{t:''}],
-  row:p=>`<td class="rk">${p.rank}</td><td><span class="nm"><span class="av">${p.ini}<img src="${p.img}" alt="" loading="lazy"></span><span><b>${p.tag}</b><small>${p.cname}</small></span></span></td><td>${p.pos}</td><td>${p.m}</td><td>${p.g}</td><td>${p.a}</td><td><span class="rt">${p.rt.toFixed(1)}</span></td><td class="pt">${fmt(p.pts)}</td><td><button class="vw" type="button" data-open="${p.tag}">Player info</button></td>`,
-  open:(k,b)=>openPlayer(k,b)});
 
 /* player picture: uses p.img when a real photo is added, otherwise a gold silhouette with shirt number */
 const pic=p=>(p.img?`<img class="photo" src="${p.img}" alt="" loading="lazy">`:'')+`<svg viewBox="0 0 200 170" aria-hidden="true"><path d="M18 170c0-48 34-70 82-70s82 22 82 70z" fill="url(#gShirt)" stroke="rgba(255,236,170,.7)" stroke-width="2"/><path d="M78 102l22 20 22-20" fill="none" stroke="#140f02" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="60" r="35" fill="url(#gHead)" stroke="rgba(242,214,117,.7)" stroke-width="2"/><text x="100" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="32" fill="#140f02">${p.num}</text></svg>`;
@@ -766,16 +710,8 @@ const cByRank=[...C].sort((a,b)=>a.rank-b.rank);
 $('cpod').innerHTML=cByRank.slice(0,3).map((c,i)=>podCard(c.rank,{club:1,html:`<img class="bg" src="${c.img}" alt="" loading="lazy"><span class="shield sh-xl">${c.code}</span>`},c.name,`${c.state} · ${c.div}`,c.pts,[[c.w,'Won'],[c.d,'Drawn'],[c.l,'Lost']],c.code,'Club info',i)).join('');
 $('ppod').innerHTML=P.slice(0,3).map((p,i)=>podCard(p.rank,{html:pic(p)},p.tag,`${p.pos} · ${p.cname}`,p.pts,[[p.g,'Goals'],[p.a,'Assists'],[p.rt.toFixed(1),'Rating']],p.tag,'Player info',i)).join('');
 watch($('cpod'));watch($('ppod'));
-const drawTop=(el,html)=>{el.innerHTML=html.map((h,i)=>h.replace('class="rk2"',`class="rk2" style="animation-delay:${i*70}ms"`)).join('')};
-const ctop=()=>drawTop($('ctop'),cByRank.slice(3,10).map(c=>`<button type="button" class="rk2" data-open="${c.code}"><span class="n">#${c.rank}</span><span class="ph club"><img class="bg" src="${c.img}" alt="" loading="lazy"><span class="shield sh-xl">${c.code}</span></span><span class="bd"><b>${c.name}</b><small>${c.state} · ${c.div}</small><span class="pt">${c.pts} pts</span></span></button>`));
-const ptop=()=>drawTop($('ptop'),P.slice(3,10).map(p=>`<button type="button" class="rk2" data-open="${p.tag}"><span class="n">#${p.rank}</span><span class="ph">${pic(p)}</span><span class="bd"><b>${p.tag}</b><small>${p.pos} · ${p.cname}</small><span class="pt">${fmt(p.pts)} pts</span></span></button>`));
-const expander=(btn,less,ext,label,render)=>{const b=$(btn),x=$(ext);
-  const set=open=>{x.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':label;if(open)render();else b.closest('section').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
-  b.addEventListener('click',()=>set(x.hidden));$(less).addEventListener('click',()=>set(false))};
-expander('cmore','cless','cext','See all clubs',ctop);
-expander('pmore','pless','pext','See all players',ptop);
-['cpod','ctop'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openClub(b.dataset.open,b)}));
-['ppod','ptop'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPlayer(b.dataset.open,b)}));
+$('cpod').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openClub(b.dataset.open,b)});
+$('ppod').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openPlayer(b.dataset.open,b)});
 
 /* ===== LATEST NEWS =====
    To add a story, add one line to NEWS (newest first):
@@ -801,10 +737,16 @@ show(`<div class="dh" style="padding:0"><div style="position:relative;height:260
 
 /* official tournaments, clan tournaments, contact (from data.js) */
 const OI={crown:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>`,trophy:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,users:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,shield:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>`,arrow:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,pin:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,cal:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,handshake:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>`,mail:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>`,phone:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,chat:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,insta:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>`};
-$('offg').innerHTML=IEFF.official.map((t,i)=>`<a class="oc" href="tournaments.html#${t.id}"><div class="ph"><img src="${t.img}" alt="" loading="lazy"></div><div class="top"><span class="icb">${OI[t.icon]}</span><span class="num">0${i+1}</span></div><div class="bd"><h3>${t.name}</h3><p class="tg">${t.tag}</p><span class="st2">${t.status}</span><div class="rw2"><span><small>Prize pool</small><b>${t.prize}</b></span><span class="arr">${OI.arrow}</span></div></div></a>`).join('');
+$('offg').innerHTML=IEFF.official.map((t,i)=>`<a class="oc" href="tournaments.html#${t.id}"><div class="ph"><img src="${t.img}" alt="" loading="lazy"></div><div class="top"><span class="icb">${OI[t.icon]}</span><span class="num">0${i+1}</span></div><div class="bd"><h3>${t.name}</h3><p class="tg">${t.tag}</p><span class="st2">${t.status}</span><div class="rw2"><small>View tournament</small><span class="arr">${OI.arrow}</span></div></div></a>`).join('');
 $('clang').innerHTML=IEFF.affiliated.map(a=>`<a class="ccd" href="tournaments.html#affiliated"><span class="ph">${OI.handshake}<img src="${a.img}" alt="" loading="lazy"></span><span><b>${a.name}</b><small>${OI.pin}${a.clan} · ${a.region}</small><span class="ln"><small>${OI.cal}${a.date}</small><span>${a.prize}</span></span></span></a>`).join('');
 const CT=IEFF.contact;
-$('cl2').innerHTML=[['mail','Email',CT.email],['phone','Phone and WhatsApp',CT.phone],['chat','Discord',CT.discord],['insta','Instagram',CT.instagram],['pin','Office',CT.office],['handshake','Clan affiliation','Use the form, topic “Clan tournament affiliation”']].map(c=>`<div><span class="ic">${OI[c[0]]}</span><span><small>${c[1]}</small><b>${c[2]}</b></span></div>`).join('');
+OI.wa=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>`;
+/* registration is on WhatsApp: links use the first WhatsApp contact in data.js */
+const waLink=msg=>'https://wa.me/'+CT.whatsapp[0][1].replace(/\D/g,'')+'?text='+encodeURIComponent(msg);
+$('wdwa').href=waLink('Hi IEFF, I would like to register my clan.');
+$('regwa').href=waLink('Hi IEFF, I would like to register as a player.');
+const nums=(l,wa)=>`<span class="nums">${l.map(([n,p])=>{const d=p.replace(/\D/g,'');return `<a href="${wa?'https://wa.me/'+d:'tel:+'+d}"${wa?' target="_blank" rel="noopener"':''}>${p}<em>${n}</em></a>`}).join('')}</span>`;
+$('cl2').innerHTML=[['phone','Call',nums(CT.calls),1],['wa','WhatsApp',nums(CT.whatsapp,1),1],['pin','Office',CT.office,1],['handshake','Clan affiliation','Use the form, topic “Clan tournament affiliation”',1]].map(c=>`<div${c[3]?' class="wide"':''}><span class="ic">${OI[c[0]]}</span><span><small>${c[1]}</small><b>${c[2]}</b></span></div>`).join('');
 $('cf2').addEventListener('submit',e=>{e.preventDefault();$('cn2').textContent=$('c1').value.trim()&&$('c2').value.trim()?'Thanks. In the live site this goes to the federation office. Nothing was sent from this preview.':'Please add your name and email.'});
 watch($('offg').parentNode);watch($('clang').parentNode);watch($('cl2').parentNode);
 
@@ -820,19 +762,19 @@ show(`<div class="dh"><div class="ph club" style="width:220px;height:150px;margi
 <div class="db"><div class="dk"><div><b data-count="${c.pts}">0</b><span>Points</span></div><div><b data-count="${c.w}">0</b><span>Wins</span></div><div><b data-count="${c.rating}">0</b><span>Club rating</span></div></div>
 <h4>Season record</h4><div class="sb">${sbar('Win rate',c.w,c.p,Math.round(c.w/c.p*100)+'%')}${sbar('Goals scored',c.gf,150,c.gf)}${sbar('Goals conceded',c.ga,150,c.ga)}</div>
 <h4>Recent form</h4>${formHTML(c.form)}
-<h4>Club details</h4><div class="dl"><div><span>Founded</span><b>${c.founded}</b></div><div><span>Manager</span><b>${c.mgr}</b></div><div><span>Captain</span><b>${c.cap}</b></div><div><span>Record</span><b>${c.w}W ${c.d}D ${c.l}L</b></div><div><span>Goal difference</span><b>${c.gd>0?'+':''}${c.gd}</b></div><div><span>Trophies</span><b>${c.tro}</b></div><div><span>Status</span><b>Registered · 2026</b></div></div>
+<h4>Club details</h4><div class="dl"><div><span>Founded</span><b>${c.founded}</b></div><div><span>Manager</span><b>${c.mgr}</b></div><div><span>Captain</span><b>${c.cap}</b></div><div><span>Record</span><b>${c.w}W ${c.d}D ${c.l}L</b></div><div><span>Goal difference</span><b>${c.gd>0?'+':''}${c.gd}</b></div><div><span>Trophies</span><b>${c.tro}</b></div><div><span>Status</span><b>Registered</b></div></div>
 ${squad.length?`<h4>Ranked players</h4><div class="dl">${squad.map(p=>`<div><span>#${p.rank} ${p.tag}</span><b>${fmt(p.pts)} pts</b></div>`).join('')}</div>`:''}
 <a class="btn p" href="rankings.html#club-${c.id}">Full club profile</a></div>`,from)}
 function openPlayer(tag,from){const p=P.find(x=>x.tag===tag),c=byCode[p.club];
 show(`<div class="dh"><div class="ph" style="width:180px;height:150px;margin:0 auto;border-radius:28px;border:1px solid rgba(212,175,55,.35)">${pic(p)}</div><small>Player info · Rank #${p.rank}</small><h3 id="dtitle">${p.tag}</h3><p>${p.pos} · ${p.cname}</p></div>
 <div class="db"><div class="dk"><div><b data-count="${p.pts}">0</b><span>Ranking pts</span></div><div><b data-count="${p.rt}" data-dec="1">0</b><span>Avg rating</span></div><div><b data-count="${p.m}">0</b><span>Matches</span></div></div>
 <h4>Season stats</h4><div class="sb">${sbar('Goals',p.g,70,p.g)}${sbar('Assists',p.a,45,p.a)}${sbar('Win rate',p.win,100,p.win+'%')}${sbar('Average rating',p.rt,10,p.rt.toFixed(1))}</div>
-<h4>Player details</h4><div class="dl"><div><span>Club</span><b>${p.cname}</b></div><div><span>Position</span><b>${p.pos}</b></div><div><span>State</span><b>${c.state}</b></div><div><span>Player ID</span><b>IEFF-26-${String(1000+p.rank*37)}</b></div><div><span>Contract</span><b>Professional · until Jun 2027</b></div><div><span>Status</span><b>Verified</b></div></div>
+<h4>Player details</h4><div class="dl"><div><span>Club</span><b>${p.cname}</b></div><div><span>Position</span><b>${p.pos}</b></div><div><span>State</span><b>${c.state}</b></div><div><span>Player ID</span><b>IEFF-26-${String(1000+p.rank*37)}</b></div><div><span>Contract</span><b>Professional</b></div><div><span>Status</span><b>Verified</b></div></div>
 <a class="btn p" href="rankings.html#player-${p.id}">Full player profile</a></div>`,from)}
 
 /* tournaments */
 const T=IEFF.upcoming;
-$('tt').innerHTML=T.map((t,i)=>`<article class="card tc" data-r style="transition-delay:${i*.12}s"><div class="pic"><img class="bg" src="${t.img}?auto=format&fit=crop&w=900&q=60" alt="" loading="lazy"><span class="ty">${t.ty}</span><span class="st"><span>${t.st}</span></span><img src="crest.png" alt=""></div><div class="bd"><h3>${t.n}</h3><div class="pz">${t.pz}</div>
+$('tt').innerHTML=T.map((t,i)=>`<article class="card tc" data-r style="transition-delay:${i*.12}s"><div class="pic"><img class="bg" src="${t.img}?auto=format&fit=crop&w=900&q=60" alt="" loading="lazy"><div class="tcc"><span class="ty">${t.ty}</span><span class="st"><span>${t.st}</span></span></div><img src="crest.png" alt=""></div><div class="bd"><h3>${t.n}</h3>
 <div class="grid"><div><small>Starts</small><b>${t.start}</b></div><div><small>Format</small><b>${t.fmt}</b></div><div><small>Entry</small><b>${t.fee}</b></div><div><small>Platform</small><b>${t.plat}</b></div></div>
 <div class="pl"><span>Places filled</span><b>${t.f} / ${t.t}</b></div><div class="bar"><i data-w="${Math.round(t.f/t.t*100)}%"></i></div>
 <div class="cl">Registration closes in</div><div class="cd" id="tcd${i}"></div>
@@ -853,7 +795,7 @@ $('tcnt').textContent=`Showing ${vis.length} of ${rows.length} teams in this sam
 tdv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tdv.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));ts.f=b.dataset.f;ts.n=PER;drawTeams()});
 $('tq').addEventListener('input',e=>{ts.q=e.target.value.trim().toLowerCase();ts.n=PER;drawTeams()});
 $('tmore').addEventListener('click',()=>{ts.n+=PER;drawTeams()});
-$('tg').addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b)return;if(b.dataset.open)openClub(b.dataset.open,b);else{const t=TL.find(x=>x[1]===b.querySelector('b').textContent);show(`<div class="dh"><span class="shield sh-l">${t[0]}</span><small>Club info</small><h3 id="dtitle">${t[1]}</h3><p>${t[2]} · ${t[3]} division</p></div><div class="db"><div class="dl"><div><span>Status</span><b>Registered · 2026</b></div><div><span>Division</span><b>${t[3]}</b></div><div><span>State</span><b>${t[2]}</b></div><div><span>National ranking</span><b>Outside top 12</b></div></div><a class="btn p" href="rankings.html#teams">All registered teams</a></div>`,b)}});
+$('tg').addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b)return;if(b.dataset.open)openClub(b.dataset.open,b);else{const t=TL.find(x=>x[1]===b.querySelector('b').textContent);show(`<div class="dh"><span class="shield sh-l">${t[0]}</span><small>Club info</small><h3 id="dtitle">${t[1]}</h3><p>${t[2]} · ${t[3]} division</p></div><div class="db"><div class="dl"><div><span>Status</span><b>Registered</b></div><div><span>Division</span><b>${t[3]}</b></div><div><span>State</span><b>${t[2]}</b></div><div><span>National ranking</span><b>Outside top 12</b></div></div><a class="btn p" href="rankings.html#teams">All registered teams</a></div>`,b)}});
 drawTeams();
 
 /* gold particles in hero */
@@ -973,8 +915,6 @@ html{scroll-padding-top:80px}
 .rc h3{font-size:clamp(20px,2.8vh,24px);margin-top:10px}
 .rc>p{margin-top:6px}
 .steps{margin-top:12px;gap:8px}.steps li{padding:10px 14px}.steps li::before{width:30px;height:30px}
-.req{margin-top:10px;gap:8px}.req div{padding:9px 12px}
-.ctypes{margin-top:12px;gap:8px}.ctypes div{padding:11px 8px}
 .rules{margin-top:12px;gap:6px}.rules li{font-size:14px}
 .rc .acts2{margin-top:16px}.rc .acts2 .btn{height:46px}
 .faq{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-top:16px;align-items:start;gap:12px}
@@ -995,12 +935,10 @@ html{scroll-padding-top:80px}
 .tc .cd{margin-top:12px}
 /* registration: icons off, steps in a row, requirements in a row */
 .rc .ic{display:none}.rc h3{margin-top:0}
-.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps li{flex-direction:column;gap:8px;padding:12px}
 .steps li::before{width:28px;height:28px;font-size:14px}
 .steps small{font-size:13px;line-height:1.45}
-.req{grid-template-columns:repeat(4,minmax(0,1fr))}
-.req div{font-size:13px}
 .rtabs{display:none;justify-content:center;gap:8px;margin-bottom:14px}
 .rtabs button{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .rtabs button[aria-selected=true]{background:var(--g);color:#140f02;border-color:transparent}
@@ -1018,7 +956,6 @@ html{scroll-padding-top:80px}
  .tc .grid div:nth-child(n+3){display:block}.tc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .kv div:nth-child(n+5){display:none}
  .steps{grid-template-columns:1fr}.steps li{flex-direction:row;padding:10px}
- .req{grid-template-columns:repeat(2,minmax(0,1fr))}
  .col{height:170px}
  .tg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tm{flex-direction:column;text-align:center;gap:8px;padding:12px}
@@ -1035,7 +972,7 @@ html{scroll-padding-top:80px}
 @media(min-width:1000px){.col{height:clamp(320px,calc(100svh - 360px),600px)}}
 @media(max-height:860px){
  .rc>p{display:none}
- .steps small{font-size:12.5px}.rules{gap:4px}.rules li{font-size:13.5px}.ctypes div{padding:8px}
+ .steps small{font-size:12.5px}.rules{gap:4px}.rules li{font-size:13.5px}
  .faq{margin-top:10px}.faq summary{padding:10px 16px;font-size:14px}
  .tc .pic{height:clamp(70px,10vh,110px)}.tc .pic img{width:48px}.tc .pic::before{width:84px;height:84px}
  .tc .btn{height:42px;margin-top:10px}
@@ -1051,7 +988,6 @@ html{scroll-padding-top:80px}
  .tbar{gap:10px}.srch,.srch input{width:100%}
  .rc>p{display:none}
  .steps small{font-size:12.5px}
- .ctypes{grid-template-columns:repeat(3,minmax(0,1fr))}.ctypes small{font-size:11px}
  .faq summary{padding:12px 14px;font-size:14px}
  .steps small{display:none}.steps li{align-items:center}
  .faq{gap:8px}.faq summary{padding:10px 14px}
@@ -1067,12 +1003,12 @@ section[id]{scroll-margin-top:0}
 <style>
 /* ===== v3: linked placeholder photos ===== */
 .ph img.photo{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(1) sepia(.55) saturate(1.5) contrast(1.05) brightness(.9);transition:transform .6s var(--ease)}
-.pd:hover .ph img.photo,.rk2:hover .ph img.photo{transform:scale(1.06)}
+.pd:hover .ph img.photo{transform:scale(1.06)}
 .ph img.bg,.tc .pic img.bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.6) saturate(1.4) brightness(.42);transition:transform .8s var(--ease)}
-.pd:hover .ph img.bg,.rk2:hover .ph img.bg,.tc:hover .pic img.bg{transform:scale(1.07) rotate(0)}
+.pd:hover .ph img.bg,.tc:hover .pic img.bg{transform:scale(1.07) rotate(0)}
 .ph.club .shield{position:relative;z-index:2}
 .ph::after{z-index:2}
-.medal{z-index:3}.crown{z-index:3}.rk2 .n{z-index:3}
+.medal{z-index:3}.crown{z-index:3}
 .ph:has(img.photo)::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(7,6,5,.55),transparent 45%);pointer-events:none}
 .tc .pic::before,.tc .pic::after{z-index:1}
 .tc .pic img:not(.bg){z-index:2}

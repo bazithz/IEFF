@@ -10,7 +10,7 @@
 /* VOICE: proud, clear, welcoming. IDEA: the federation's front office, who we are, what we run and how to reach us.
    PICTURE: the crest large in gold beside the mission, then icon pillars for everything IEFF does.
    COLOUR and TYPE: black and gold; Inter.
-   LAYOUT: who we are, mission and values, what we do, clan affiliation, journey, contact. */
+   LAYOUT: who we are, mission and values, what we do, clan affiliation, contact. */
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,4vw,60px);align-items:center}
 .who h2{font-size:clamp(30px,4vw,50px);font-weight:900;text-transform:uppercase}
 .who p{color:#ddd5bd;font-size:17px;line-height:1.75;margin-top:14px}
@@ -26,7 +26,8 @@
 .mv .ic .ico,.pil .ic .ico{width:28px;height:28px}
 .mv h3,.pil h3{font-size:22px;font-weight:900;margin-top:16px}
 .mv p,.pil p{color:var(--mute);margin-top:8px}
-.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.pil{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pil{grid-template-columns:1fr}}
 .pil .card{padding:28px;transition:transform .35s var(--ease),border-color .35s}
 .pil .card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.5)}
 .pil ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:14px}
@@ -38,15 +39,10 @@
 @media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.flow{grid-template-columns:1fr}}
 .clans{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .clans span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#0b0a07;font-weight:700;font-size:14px}
-.tl{position:relative;display:grid;gap:18px;padding-left:34px}
-.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold2),transparent)}
-.tl div{position:relative;padding:18px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-.tl div::before{content:"";position:absolute;left:-30px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(212,175,55,.15)}
-.tl b{color:var(--gold);font-size:14px;letter-spacing:.1em}.tl h4{font-size:18px;margin-top:4px}.tl p{color:var(--mute);font-size:15px;margin-top:4px}
 .ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
 @media(max-width:900px){.ct{grid-template-columns:1fr}}
 .cc{display:grid;gap:12px}
-.cc a,.cc div{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.cc>a,.cc>div{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .cc .ic{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:rgba(212,175,55,.12);color:var(--gold)}
 .cc .ic .ico{width:24px;height:24px}
 .cc small{display:block;color:var(--mute);font-size:13px}.cc b{font-size:16px}
@@ -65,7 +61,7 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a>/<span>About</span></nav>
 <h1>About <span class="gt">IEFF</span></h1>
 <p>The Indian E-Football Federation is India’s competitive eFootball organisation. We host official tournaments, affiliate clan-run tournaments, keep the national rankings and protect players with verified contracts.</p>
-<div class="ptabs"><a href="#who">Who we are</a><a href="#what-we-do">What we do</a><a href="#clans">Clan affiliation</a><a href="#journey">Our journey</a><a href="#contact">Contact</a></div>
+<div class="ptabs"><a href="#who">Who we are</a><a href="#what-we-do">What we do</a><a href="#clans">Clan affiliation</a><a href="#contact">Contact</a></div>
 </div></section>
 
 <section class="sec" id="who"><div class="w who">
@@ -99,26 +95,15 @@
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px"><a class="btn p" href="#contact">Apply for affiliation</a><a class="btn o" href="tournaments.html#affiliated">See clan tournaments</a></div>
 </div></section>
 
-<section class="sec" id="journey"><div class="w" style="max-width:900px">
-<div class="sh2"><h2>Our journey</h2><p>Milestones so far. Sample timeline, replace with the federation’s real history.</p></div>
-<div class="tl" data-st>
-<div><b>2019</b><h4>The first national eFootball cup</h4><p>A small online cup brings together clubs from four states.</p></div>
-<div><b>2021</b><h4>The Pro League begins</h4><p>The first full national league season, with two divisions.</p></div>
-<div><b>2023</b><h4>Ultimate Showdown on stage</h4><p>The first on-stage Grand Final with a live crowd. Golden Falcons FC win.</p></div>
-<div><b>2024</b><h4>Co-op Tournament and Community Shield</h4><p>The 2v2 Co-op Tournament launches, and the Community Shield opens the season.</p></div>
-<div><b>2025</b><h4>Player contracts and clan affiliation</h4><p>Standard player contracts and the clan affiliation programme begin.</p></div>
-<div><b>2026</b><h4>100 clubs, four divisions</h4><p>The Pro League grows to 100 registered clubs across four divisions.</p></div>
-</div></div></section>
-
-<section class="sec alt" id="contact"><div class="w">
-<div class="sh2"><h2>Contact the federation</h2><p>Questions about registration, contracts, tournaments or clan affiliation? We reply to most messages within one working day.</p></div>
+<section class="sec" id="contact"><div class="w">
+<div class="sh2"><h2>Contact the federation</h2><p>Questions about contracts, tournaments or clan affiliation? For player and club registration, message us on WhatsApp.</p></div>
 <div class="ct"><div class="cc" data-st id="cc"></div>
-<div class="card" style="padding:clamp(20px,3vw,32px)" data-r><form class="fm" id="cf" novalidate><label>Your name<input id="f1" autocomplete="name"></label><label>Email<input id="f2" type="email" autocomplete="email"></label><label class="full">Topic<select id="f3"><option>Player registration</option><option>Player contract</option><option>Club registration</option><option>Official tournaments</option><option>Clan tournament affiliation</option><option>Partnerships and media</option><option>Something else</option></select></label><label class="full">Message<textarea id="f4"></textarea></label><button class="btn p full" type="submit">Send message</button><p class="note" id="fn" aria-live="polite"></p></form></div></div>
-<p class="sample">Contact details are placeholders. Replace them with the federation’s real email, phone and social accounts.</p>
+<div class="card" style="padding:clamp(20px,3vw,32px)" data-r><form class="fm" id="cf" novalidate><label>Your name<input id="f1" autocomplete="name"></label><label>Email<input id="f2" type="email" autocomplete="email"></label><label class="full">Topic<select id="f3"><option>Player contract</option><option>Official tournaments</option><option>Clan tournament affiliation</option><option>Partnerships and media</option><option>Something else</option></select></label><label class="full">Message<textarea id="f4"></textarea></label><button class="btn p full" type="submit">Send message</button><p class="note" id="fn" aria-live="polite"></p></form></div></div>
+
 <div class="faq" data-st>
-<details><summary>How do I register as a player?</summary><p>Create your profile with your gamertag, state and eFootball account ID, verify your identity, and your IEFF player ID is issued within 24 hours.</p></details>
-<details><summary>How does my clan’s tournament get affiliated?</summary><p>Send us your tournament plan through this form with the topic “Clan tournament affiliation”. We review it against the rulebook and reply within a week.</p></details>
-<details><summary>Can clubs from any state join the Pro League?</summary><p>Yes. Club registration for 2027 opens on 1 January, and new clubs start in the Challenger division.</p></details>
+<details><summary>How do I register as a player?</summary><p>Registration is done on WhatsApp. Message any IEFF WhatsApp number with your gamertag, state, eFootball account ID and a photo ID, and we confirm your registration on WhatsApp.</p></details>
+<details><summary>How does my clan’s tournament get affiliated?</summary><p>Send us your tournament plan through this form with the topic “Clan tournament affiliation”. We review it against the rulebook and reply to you.</p></details>
+<details><summary>Can clubs from any state join the Pro League?</summary><p>Yes. Clubs register through WhatsApp, and new clubs start in the Challenger division.</p></details>
 </div>
 </div></section>
 <div id="ftr"></div>
@@ -128,14 +113,13 @@
 {
 const {I,esc,watch}=UI;const C=IEFF.contact;
 const mv=document.querySelectorAll('.mv .ic');[I.star,I.globe,I.shield].forEach((x,i)=>mv[i].innerHTML=x);
-const P=[['trophy','Official tournaments','We host four official tournaments every year: the Ultimate Showdown, the IEFF Pro League, the Co-op Tournament and the Community Shield.',['Broadcast finals with live crowds','₹10L+ in yearly prize money','Professional referees and rulebook']],
+const P=[['trophy','Official tournaments','We host four official tournaments every year: the Ultimate Showdown, the IEFF Pro League, the Co-op Championship and the Community Shield.',['Broadcast finals with live crowds','₹10L+ in yearly prize money','Professional referees and rulebook']],
 ['handshake','Clan-affiliated tournaments','We partner with clans to sanction their tournaments, so community events become official and count towards the national ranking.',['Federation referees on request','Verified player IDs','Ranking points for players']],
 ['chart','National rankings','We rank every registered club and player after every matchweek, so performance is always visible and fair.',['Club and player rankings','Seeding for every official event','Public profiles and history']],
-['id','Registration and contracts','We register players and clubs, and review every contract so players and clubs are protected.',['Player IDs within 24 hours','Contracts approved within 48 hours','Transfer windows in January and July']],
-['grad','Talent development','The Academy division and Challenger division give young and new players a real path to the top.',['Academy division for ages 16–19','Open Challenger division','Coaching sessions with top players']],
-['mic','Community and media','Live broadcasts, creator show-matches and the Community Shield community day keep the whole scene connected.',['Live streams of every final','Creator and fan events','Grassroots fund for clans']]];
+['id','Registration and contracts','We register players and clubs, and review every contract so players and clubs are protected.',['Player and club registration on WhatsApp','Every contract reviewed by the federation','Transfers only in official transfer windows']]];
 document.getElementById('pil').innerHTML=P.map(p=>`<div class="card"><span class="ic">${I[p[0]]}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p><ul>${p[3].map(x=>`<li>${I.check}${esc(x)}</li>`).join('')}</ul></div>`).join('');
-document.getElementById('cc').innerHTML=[['mail','Email',C.email],['phone','Phone and WhatsApp',C.phone],['chat','Discord',C.discord],['insta','Instagram',C.instagram],['yt','YouTube',C.youtube],['pin','Federation office',C.office]].map(c=>`<div><span class="ic">${I[c[0]]}</span><span><small>${c[1]}</small><b>${esc(c[2])}</b></span></div>`).join('');
+const nums=(l,wa)=>`<span class="nums">${l.map(([n,p])=>{const d=p.replace(/\D/g,'');return `<a href="${wa?'https://wa.me/'+d:'tel:+'+d}"${wa?' target="_blank" rel="noopener"':''}>${esc(p)}<em>${esc(n)}</em></a>`}).join('')}</span>`;
+document.getElementById('cc').innerHTML=[['phone','Call',nums(C.calls)],['wa','WhatsApp',nums(C.whatsapp,1)],['pin','Federation office',esc(C.office)]].map(c=>`<div><span class="ic">${I[c[0]]}</span><span><small>${c[1]}</small><b>${c[2]}</b></span></div>`).join('');
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f1').value.trim(),m=document.getElementById('f2').value.trim();document.getElementById('fn').textContent=n&&m?'Thanks. In the live site this message goes to the federation office. Nothing was sent from this preview.':'Please add your name and email.'});
 watch(document);
 }

@@ -19,6 +19,7 @@ const I={
  mail:s('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>'),
  phone:s('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'),
  chat:s('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+ wa:s('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
  globe:s('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
  star:s('<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'),
  id:s('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/>'),
@@ -37,20 +38,26 @@ const fmt=n=>typeof n==='number'?n.toLocaleString('en-IN'):n;
 /* any linked photo that fails hides itself so the gold design underneath shows */
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&/^https?:/.test(t.getAttribute('src')||''))t.style.visibility='hidden'},true);
 
-const NAV=[['index.html','Home'],['about.html','About'],['tournaments.html','Tournaments'],['rankings.html','Rankings'],['news.html','News'],['about.html#contact','Contact']];
+/* same menu as the homepage header in index.html: keep the two in step */
+const NAV=[['about.html','About'],['tournaments.html','Tournaments'],['rankings.html','Rankings'],['news.html','News'],['index.html#contact','Contact']];
 function header(){
  const page=(location.pathname.split('/').pop()||'index.html');
  const el=document.getElementById('hdr');if(!el)return;
- el.outerHTML=`<header class="hd" id="hd"><div class="w"><a class="logo" href="index.html"><img src="emblem.png" alt=""><span><b>IEFF</b><small>Indian E-Football Federation</small></span></a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false">${I.menu}</button><nav class="nav" aria-label="Main">${NAV.map(n=>`<a href="${n[0]}"${n[0]===page?' class="on"':''}>${n[1]}</a>`).join('')}</nav><div class="acts"><a class="btn p" href="index.html#register">Register</a></div></div></header>`;
+ el.outerHTML=`<header class="hd" id="hd"><div class="w"><a class="logo" href="index.html"><img src="emblem.png" alt=""><span><b>IEFF</b><small>Indian E-Football Federation</small></span></a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false">${I.menu}</button><div class="mm"><nav class="nav" aria-label="Main">${NAV.map(n=>`<a href="${n[0]}"${n[0]===page?' class="on"':''}>${n[1]}</a>`).join('')}</nav><div class="acts"><a class="btn p" href="index.html#register">Register</a></div></div></div></header>`;
  const hd=document.getElementById('hd'),mb=document.getElementById('mb');
  mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ const closeMenu=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+ document.addEventListener('click',e=>{if(hd.classList.contains('open')&&!hd.contains(e.target))closeMenu()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){closeMenu();mb.focus()}});
+ hd.querySelectorAll('.nav a,.acts a').forEach(a=>a.addEventListener('click',closeMenu));
+ addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>20),{passive:true});
 }
 function footer(){
- const el=document.getElementById('ftr');if(!el)return;const c=window.IEFF.contact;
- el.outerHTML=`<footer><div class="w"><div class="fg"><div><a class="logo" href="index.html"><img src="emblem.png" alt=""><span><b>IEFF</b><small>Indian E-Football Federation</small></span></a><p>India’s competitive eFootball organisation: official tournaments, clan-affiliated events, national rankings and verified player contracts.</p><div class="soc"><a href="#" aria-label="Instagram">${I.insta}</a><a href="#" aria-label="YouTube">${I.yt}</a><a href="#" aria-label="Discord">${I.chat}</a><a href="about.html#contact" aria-label="Email">${I.mail}</a></div></div>
- <div><h4>Compete</h4><ul><li><a href="tournaments.html#ultimate-showdown">Ultimate Showdown</a></li><li><a href="tournaments.html#pro-league">Pro League</a></li><li><a href="tournaments.html#co-op">Co-op Tournament</a></li><li><a href="tournaments.html#community-shield">Community Shield</a></li><li><a href="tournaments.html#affiliated">Clan tournaments</a></li></ul></div>
+ const el=document.getElementById('ftr');if(!el)return;
+ el.outerHTML=`<footer><div class="w"><div class="fg"><div><a class="logo" href="index.html"><img src="emblem.png" alt=""><span><b>IEFF</b><small>Indian E-Football Federation</small></span></a><p>India’s competitive eFootball organisation: official tournaments, clan-affiliated events, national rankings and verified player contracts.</p></div>
+ <div><h4>Compete</h4><ul><li><a href="tournaments.html#ultimate-showdown">Ultimate Showdown</a></li><li><a href="tournaments.html#pro-league">Pro League</a></li><li><a href="tournaments.html#co-op">Co-op Championship</a></li><li><a href="tournaments.html#community-shield">Community Shield</a></li><li><a href="tournaments.html#affiliated">Clan tournaments</a></li></ul></div>
  <div><h4>Rankings</h4><ul><li><a href="rankings.html#clubs">Club ranking</a></li><li><a href="rankings.html#players">Player ranking</a></li><li><a href="rankings.html#teams">Registered teams</a></li><li><a href="news.html">News</a></li></ul></div>
- <div><h4>Federation</h4><ul><li><a href="about.html">About IEFF</a></li><li><a href="about.html#what-we-do">What we do</a></li><li><a href="index.html#register">Registration</a></li><li><a href="about.html#contact">Contact</a></li><li><span style="color:var(--mute);font-size:15px">${esc(c.email)}</span></li></ul></div></div>
+ <div><h4>Federation</h4><ul><li><a href="about.html">About IEFF</a></li><li><a href="about.html#what-we-do">What we do</a></li><li><a href="index.html#register">Registration</a></li><li><a href="about.html#contact">Contact</a></li></ul></div></div>
  <div class="copy"><span>© 2026 Indian E-Football Federation. All rights reserved.</span><span>Sample data for design preview</span></div></div></footer><button class="totop" id="totop" type="button" aria-label="Back to top">${I.up}</button>`;
  const t=document.getElementById('totop');addEventListener('scroll',()=>t.classList.toggle('on',scrollY>700),{passive:true});t.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 }

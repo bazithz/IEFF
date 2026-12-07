@@ -28,6 +28,18 @@
 .pd h3{font-size:21px;font-weight:900}.pd.p1 h3{font-size:24px}
 .pd .sub{color:var(--mute);font-size:14px;margin-top:4px}
 .pd .pts{font:900 32px/1 Inter,sans-serif;color:var(--gold);margin-top:12px}.pd .pts small{font-size:13px;color:var(--mute);font-weight:600;margin-left:4px}
+/* ranks 4 to 10 */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:18px;margin-bottom:56px}
+.rk2{position:relative;overflow:hidden;display:block;border-radius:24px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:center;animation:fd .55s var(--ease) backwards;transition:transform .35s var(--ease),border-color .35s}
+.rk2:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.5)}
+.rk2 .ph{height:150px}
+.rk2 .ph .shield{transform:scale(.72);transition:transform .5s var(--ease)}
+.rk2:hover .ph .shield{transform:scale(.78) rotate(-4deg)}
+.rk2:hover .ph>img{transform:scale(1.06)}
+.rk2 .n{position:absolute;left:12px;top:12px;z-index:3;padding:4px 12px;border-radius:999px;background:rgba(7,6,5,.8);border:1px solid var(--line);font:800 14px Inter,sans-serif;color:var(--gold)}
+.rk2 .bd{display:block;padding:14px 14px 18px}
+.rk2 b{display:block;font-size:16px}.rk2 small{display:block;color:var(--mute);font-size:13px}
+.rk2 .pt{display:block;margin-top:6px;font:900 20px Inter,sans-serif;color:var(--gold)}
 @media(max-width:760px){.podium{grid-template-columns:1fr;gap:12px}.pd{display:grid;grid-template-columns:120px minmax(0,1fr);text-align:left}.pd.p1{order:0}.pd.p2{order:1}.pd.p3{order:2}.pd .ph,.pd.p1 .ph{height:auto;min-height:130px}.pd .ph .shield,.pd.p1 .ph .shield{transform:scale(.55)}.crown{display:none}.medal{width:30px;height:30px;font-size:13px;left:8px;top:8px}.pd .pb{padding:14px}.pd h3,.pd.p1 h3{font-size:17px}.pd .pts{font-size:22px;margin-top:6px}}
 /* teams grid */
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
@@ -40,8 +52,11 @@ a.tm:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.5)}
 .prof .ph svg{width:80%}
 .prof .info{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:16px}
 .prof h2{font-size:clamp(34px,4.6vw,58px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+@media(max-width:400px){.prof h2{font-size:clamp(28px,9vw,34px)}}
 .prof .meta{display:flex;flex-wrap:wrap;gap:8px}
 .prof .rkbig{position:absolute;right:24px;top:18px;font:900 clamp(60px,9vw,120px)/1 Inter,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(242,214,117,.4)}
+.prof .rkbig{z-index:0;pointer-events:none}.prof .info>:not(.rkbig){position:relative;z-index:1}
+@media(min-width:761px) and (max-width:1100px){.prof .rkbig{display:none}}
 @media(max-width:760px){.prof{grid-template-columns:1fr}.prof .ph{min-height:220px}}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;margin-top:20px}
 .pane{padding:clamp(20px,2.4vw,30px)}
@@ -76,21 +91,24 @@ const {I,esc,fmt,watch,form,playerPic,clubPic,spark,table}=UI;
 const D=IEFF,V=document.getElementById('view');
 const tabs=[...document.querySelectorAll('#ptabs a')];
 const setHead=(t,l,c,tab)=>{document.getElementById('ttl').innerHTML=t;document.getElementById('lead').textContent=l;document.getElementById('crumb').textContent=c;tabs.forEach(a=>a.classList.toggle('on',a.dataset.v===tab))};
+/* top 10 block: section heading, podium for 1 to 3, cards for 4 to 10 */
+const top10=(items,kind,title,lead)=>{const isC=kind==='club';
+ return `<div class="sh2"><h2>${title}</h2><p>${lead}</p></div>${pod(items.slice(0,3),kind)}<div class="rgrid">${items.slice(3,10).map((x,i)=>`<a class="rk2" href="#${kind}-${x.id}" style="animation-delay:${i*70}ms"><span class="n">#${x.rank}</span><span class="ph">${isC?clubPic(x):playerPic(x)}</span><span class="bd"><b>${esc(isC?x.name:x.tag)}</b><small>${esc(isC?x.state+' · '+x.div:x.pos+' · '+x.cname)}</small><span class="pt">${fmt(x.pts)} pts</span></span></a>`).join('')}</div>`};
 const pod=(items,kind)=>`<div class="podium" data-st>${items.map((x,i)=>{const r=i+1,isC=kind==='club';return `<a class="pd p${r}" href="#${kind}-${x.id}"><div class="ph">${r===1?`<span class="crown" aria-hidden="true">${I.crown}</span>`:''}<span class="medal">${r}</span>${isC?clubPic(x):playerPic(x)}</div><div class="pb"><h3>${esc(isC?x.name:x.tag)}</h3><p class="sub">${esc(isC?x.state+' · '+x.div:x.pos+' · '+x.cname)}</p><div class="pts"><span data-count="${x.pts}">0</span><small>pts</small></div></div></a>`}).join('')}</div>`;
 
 function clubsView(){setHead('Club <span class="gt">ranking</span>','All registered clubs, ranked by Pro League points. Click a column to sort, or open any club for its full profile.','Club ranking','clubs');
- V.innerHTML=`<div class="view">${pod(D.clubs.slice(0,3),'club')}<div class="sh2"><h2>Full club ranking</h2><p>${D.clubs.length} clubs shown in this sample of 100.</p></div><div class="tbar"><div class="tabs" id="ct" role="group" aria-label="Filter by division"></div><label class="srch">${I.search}<input id="cq" type="search" placeholder="Search clubs or states" aria-label="Search clubs"></label></div><div class="card tw"><table aria-label="Club ranking"><thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table></div></div>`;
+ V.innerHTML=`<div class="view">${top10(D.clubs,'club','Top 10 clubs','This week’s top ten clubs. Open any club for its full profile.')}<div class="sh2"><h2>Full club ranking</h2><p>${D.clubs.length} clubs shown in this sample of 100.</p></div><div class="tbar"><div class="tabs" id="ct" role="group" aria-label="Filter by division"></div><label class="srch">${I.search}<input id="cq" type="search" placeholder="Search clubs or states" aria-label="Search clubs"></label></div><div class="card tw"><table aria-label="Club ranking"><thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table></div></div>`;
  table({head:'ch',body:'cb',tabs:'ct',q:'cq',data:D.clubs,def:['pts',-1],strs:['name','div'],fk:'div',filters:['All','Apex','Pro','Academy','Challenger'],qs:r=>r.name+' '+r.state,href:r=>'#club-'+r.id,
   cols:[{k:'rank',t:'#'},{k:'name',t:'Club'},{k:'div',t:'Division'},{k:'p',t:'P'},{k:'w',t:'W'},{k:'d',t:'D'},{k:'l',t:'L'},{k:'gd',t:'GD'},{k:'pts',t:'Pts'},{k:'rating',t:'Rating'},{t:'Form'},{t:''}],
   row:c=>`<td class="rk">${c.rank}</td><td><span class="nm"><span class="shield sh-s">${c.code}</span><span><b>${esc(c.name)}</b><small>${esc(c.state)}</small></span></span></td><td><span class="chipk">${c.div}</span></td><td>${c.p}</td><td>${c.w}</td><td>${c.d}</td><td>${c.l}</td><td>${c.gd>0?'+':''}${c.gd}</td><td class="pt">${c.pts}</td><td>${fmt(c.rating)}</td><td>${form(c.form)}</td><td><span class="go">${I.right}</span></td>`});
  watch(V)}
 function playersView(){setHead('Player <span class="gt">ranking</span>','Every ranked player, by IEFF ranking points. Click a column to sort, or open any player for their full profile.','Player ranking','players');
- V.innerHTML=`<div class="view">${pod(D.players.slice(0,3),'player')}<div class="sh2"><h2>Full player ranking</h2><p>${D.players.length} players shown in this sample of 200.</p></div><div class="tbar"><div class="tabs" id="pt" role="group" aria-label="Filter by position"></div><label class="srch">${I.search}<input id="pq" type="search" placeholder="Search players or clubs" aria-label="Search players"></label></div><div class="card tw"><table aria-label="Player ranking"><thead><tr id="phd"></tr></thead><tbody id="pb"></tbody></table></div></div>`;
+ V.innerHTML=`<div class="view">${top10(D.players,'player','Top 10 players','This week’s top ten players by IEFF ranking points. Open any player for their full profile.')}<div class="sh2"><h2>Full player ranking</h2><p>${D.players.length} players shown in this sample of 200.</p></div><div class="tbar"><div class="tabs" id="pt" role="group" aria-label="Filter by position"></div><label class="srch">${I.search}<input id="pq" type="search" placeholder="Search players or clubs" aria-label="Search players"></label></div><div class="card tw"><table aria-label="Player ranking"><thead><tr id="phd"></tr></thead><tbody id="pb"></tbody></table></div></div>`;
  table({head:'phd',body:'pb',tabs:'pt',q:'pq',data:D.players,def:['pts',-1],strs:['tag','cname','pos'],fk:'pos',filters:['All','Forward','Midfielder','Defender','Goalkeeper'],qs:r=>r.tag+' '+r.cname,href:r=>'#player-'+r.id,
   cols:[{k:'rank',t:'#'},{k:'tag',t:'Player'},{k:'pos',t:'Position'},{k:'m',t:'Matches'},{k:'g',t:'Goals'},{k:'a',t:'Assists'},{k:'win',t:'Win %'},{k:'rt',t:'Rating'},{k:'pts',t:'Points'},{t:''}],
   row:p=>`<td class="rk">${p.rank}</td><td><span class="nm"><span class="av">${p.ini}<img src="${p.img}" alt="" loading="lazy"></span><span><b>${esc(p.tag)}</b><small>${esc(p.cname)}</small></span></span></td><td>${p.pos}</td><td>${p.m}</td><td>${p.g}</td><td>${p.a}</td><td>${p.win}%</td><td><span class="rt">${p.rt.toFixed(1)}</span></td><td class="pt">${fmt(p.pts)}</td><td><span class="go">${I.right}</span></td>`});
  watch(V)}
-function teamsView(){setHead('Registered <span class="gt">teams</span>','Every club registered with the federation for the 2026 season. Open a ranked club to see its profile.','Registered teams','teams');
+function teamsView(){setHead('Registered <span class="gt">teams</span>','Every club registered with the federation. Open a ranked club to see its profile.','Registered teams','teams');
  V.innerHTML=`<div class="view"><div class="tbar"><div class="tabs" id="tt" role="group" aria-label="Filter by division"></div><label class="srch">${I.search}<input id="tq" type="search" placeholder="Search teams or states" aria-label="Search teams"></label></div><div class="tg" id="tg"></div><p class="sample" id="tc"></p></div>`;
  const S={f:'All',q:''},tt=document.getElementById('tt');
  tt.innerHTML=['All','Apex','Pro','Academy','Challenger'].map((f,i)=>`<button type="button" aria-pressed="${i===0}" data-f="${f}">${f}</button>`).join('');
@@ -106,7 +124,7 @@ function clubView(c){setHead(esc(c.name),`${c.div} division · ${c.state}. Club 
  <div class="prof" style="margin-top:18px" data-r><div class="ph">${clubPic(c)}</div><div class="info"><span class="rkbig" aria-hidden="true">#${c.rank}</span><div class="meta"><span class="chipk solid">Rank #${c.rank}</span><span class="chipk">${c.div}</span><span class="chipk">${I.pin}${esc(c.state)}</span></div><h2>${esc(c.name)}</h2>${form(c.form)}<div class="kpis"><div><b data-count="${c.pts}">0</b><span>League points</span></div><div><b data-count="${c.w}">0</b><span>Wins</span></div><div><b>${c.gd>0?'+':''}${c.gd}</b><span>Goal difference</span></div><div><b data-count="${c.rating}">0</b><span>Club rating</span></div></div></div></div>
  <div class="cols"><div class="card pane" data-r><h3>${I.chart}Club rating, last 8 matchweeks</h3><svg class="spark" id="sp"></svg></div>
  <div class="card pane" data-r><h3>${I.ball}Season record</h3><div class="sb">${sbar('Win rate',c.w,c.p,Math.round(c.w/c.p*100)+'%')}${sbar('Goals scored',c.gf,150,c.gf)}${sbar('Goals conceded',c.ga,150,c.ga)}${sbar('Points per match',c.pts/c.p,3,(c.pts/c.p).toFixed(2))}</div></div>
- <div class="card pane" data-r><h3>${I.shield}Club details</h3><div class="dl"><div><span>Founded</span><b>${c.founded}</b></div><div><span>Manager</span><b>${esc(c.mgr)}</b></div><div><span>Captain</span><b>${esc(c.cap)}</b></div><div><span>Record</span><b>${c.w}W ${c.d}D ${c.l}L</b></div><div><span>Trophies</span><b>${c.tro}</b></div><div><span>Status</span><b>Registered · 2026</b></div></div></div>
+ <div class="card pane" data-r><h3>${I.shield}Club details</h3><div class="dl"><div><span>Founded</span><b>${c.founded}</b></div><div><span>Manager</span><b>${esc(c.mgr)}</b></div><div><span>Captain</span><b>${esc(c.cap)}</b></div><div><span>Record</span><b>${c.w}W ${c.d}D ${c.l}L</b></div><div><span>Trophies</span><b>${c.tro}</b></div><div><span>Status</span><b>Registered</b></div></div></div>
  <div class="card pane" data-r><h3>${I.trophy}Honours</h3>${c.honours.length?`<ul class="hon">${c.honours.map(h=>`<li>${I.trophy}${esc(h)}</li>`).join('')}</ul>`:'<p class="empty" style="padding:10px 0">No major honours yet.</p>'}</div>
  <div class="card pane" data-r style="grid-column:span 2"><h3>${I.users}Ranked players</h3>${squad.length?`<div class="mini">${squad.map(p=>`<a href="#player-${p.id}"><span class="av">${p.ini}<img src="${p.img}" alt="" loading="lazy"></span><span><b>${esc(p.tag)}</b><small>#${p.rank} · ${fmt(p.pts)} pts</small></span></a>`).join('')}</div>`:'<p class="empty" style="padding:10px 0">No players in the national top 12 yet.</p>'}</div></div></div>`;
  spark(document.getElementById('sp'),c.trend,'rating');watch(V)}
